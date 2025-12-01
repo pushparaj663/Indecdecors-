@@ -23,7 +23,7 @@ const ContactUs = () => {
         </div>
 
    
-   
+   {isStandalonePage && (
         <Helmet>
           <title>Contact Us | Indec Interiors</title>
           <meta
@@ -46,7 +46,7 @@ const ContactUs = () => {
           <meta property="og:url" content="https://indecdecors.com/contact" />
           <meta property="og:image" content="https://indecdecors.com/image/banner-2.jpg" />
 
-        </Helmet>
+        </Helmet>)}
       
 
       {/* Contact Section */}
@@ -55,10 +55,7 @@ const ContactUs = () => {
           <div className="section-header" data-aos="fade-down">
             <h2>Contact Us</h2>
             <p>
-              We’d love to hear from you. Whether you’re planning your dream home,
-              redesigning your workspace, or need expert guidance,{" "}
-              <strong>Indec</strong> is here to turn your vision into reality.
-            </p>
+             At indec, we understand that your living or working space is a reflection of your unique personality and style. Whether you're looking to revamp your home, create an inviting office environment, or embark on any interior design project, indec is your trusted partner.</p>
           </div>
 
           <div className="contact-grid">

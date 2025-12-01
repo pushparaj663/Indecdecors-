@@ -19,7 +19,7 @@ function Home() {
     {
       id: 1,
       image: require("../src/image/banner-1.jpg"),
-      title: "Your Vision, Our Expertise",
+      title: "Transforming Homes with Elegant Interior Finishes",
       subtitle: "Transforming dreams into reality with elegant interior design.",
       buttonText: "Start Your Project",
       buttonLink: "/contact",
@@ -27,21 +27,27 @@ function Home() {
     {
       id: 2,
       image: require("../src/image/banner-2.jpg"),
-      title: "Elevating Spaces, Elevating Lives",
+      title: "Smart Interior Solutions That Elevate Every Workspace",
       subtitle: "Creating environments that inspire and enhance your daily living.",
     },
     {
       id: 3,
       image: require("../src/image/banner-3.jpg"),
-      title: "Designing Your Story, One Detail at a Time",
+      title:" Functional and Durable Interiors Built for Performance.",
       subtitle: "Attention to every detail to craft spaces that tell your story.",
     },
     {
       id: 4,
       image: require("../src/image/banner-4.jpg"),
-      title: "Crafting Beautiful Interiors, One Room at a Time",
+      title: "Complete Interior Solutions for Homes, Businesses, and Industries",
       subtitle: "Personalized designs that reflect your unique style and personality.",
     },
+    {
+      id:5,
+         image: require("../src/image/banner-5.jpg"),
+      title: "Designing Spaces That Inspire Everyday Living",
+      subtitle: "Innovative Solutions for Every Corner of Your Home",
+    }
   ];
 
   return (

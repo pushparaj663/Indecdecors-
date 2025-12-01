@@ -1,9 +1,11 @@
 import React, { useEffect, useState, useRef } from "react";
-import { useLocation } from "react-router-dom";
+import { useLocation, Link } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
+
 import Header from "./Header";
 import Footer from "./Footer";
 import Breadcrumbs from "./Products/Breadcrumbs";
+
 import "./Productscard.css";
 
 import productswindow from "../src/image/products-window.jpg";
@@ -21,46 +23,102 @@ const Products = () => {
 
   useEffect(() => {
     const list = [
-      { img: productswindow, title: "Mosquito Net Windows", link: "/products/mosquitonetwindows" },
-      { img: productsdoor, title: "Mosquito Net Doors", link: "/products/mosquitonetdoors" },
-      { img: productscurtain, title: "Curtains", link: "/products/curtains" },
-      { img: productsblinds, title: "Blinds", link: "/products/blinds" },
-      { img: productsvinylflooring, title: "Flooring Mat", link: "/products/vinylflooring" },
-      { img: productswallpapers, title: "Wallpapers for Walls", link: "/products/wallpapers" },
+      {
+        img: productswindow,
+        title: "Mosquito Net Windows",
+        link: "/products/mosquitonetwindows",
+      },
+      {
+        img: productsdoor,
+        title: "Mosquito Net Doors",
+        link: "/products/mosquitonetdoors",
+      },
+      {
+        img: productscurtain,
+        title: "Curtains",
+        link: "/products/curtains",
+      },
+      {
+        img: productsblinds,
+        title: "Blinds",
+        link: "/products/blinds",
+      },
+      {
+        img: productsvinylflooring,
+        title: "Flooring Mat",
+        link: "/products/vinylflooring",
+      },
+      {
+        img: productswallpapers,
+        title: "Wallpapers for Walls",
+        link: "/products/wallpapers",
+      },
     ];
-    setProducts([...list, ...list]); // Duplicate for smooth scrolling
+
+    // Duplicate for wider carousel smooth scroll
+    setProducts([...list, ...list]);
+  }, []);
+
+  // Drag scroll support
+  useEffect(() => {
+    const track = trackRef.current;
+    if (!track) return;
+
+    let isDown = false;
+    let startX;
+    let scrollLeft;
+
+    const mouseDown = (e) => {
+      isDown = true;
+      startX = e.pageX - track.offsetLeft;
+      scrollLeft = track.scrollLeft;
+    };
+
+    const mouseLeave = () => (isDown = false);
+    const mouseUp = () => (isDown = false);
+
+    const mouseMove = (e) => {
+      if (!isDown) return;
+      e.preventDefault();
+      const x = e.pageX - track.offsetLeft;
+      const walk = (x - startX) * 1.2;
+      track.scrollLeft = scrollLeft - walk;
+    };
+
+    track.addEventListener("mousedown", mouseDown);
+    track.addEventListener("mouseleave", mouseLeave);
+    track.addEventListener("mouseup", mouseUp);
+    track.addEventListener("mousemove", mouseMove);
+
+    return () => {
+      track.removeEventListener("mousedown", mouseDown);
+      track.removeEventListener("mouseleave", mouseLeave);
+      track.removeEventListener("mouseup", mouseUp);
+      track.removeEventListener("mousemove", mouseMove);
+    };
   }, []);
 
   return (
     <>
-      {/* Helmet only on standalone Products page */}
       {isStandalonePage && (
         <Helmet>
           <title>Products | Indec Interiors</title>
           <meta
             name="description"
-            content="Discover premium home décor products from Indec Interiors including blinds, curtains, wallpapers, flooring, and mosquito nets."
+            content="Discover premium home décor products including blinds, curtains, wallpapers, flooring, mosquito nets and more."
           />
-          <meta
-            name="keywords"
-            content="curtains, blinds, wallpapers, flooring, mosquito nets, home décor"
-          />
+          <meta name="keywords" content="curtains, blinds, wallpapers, flooring, mosquito nets" />
           <link rel="canonical" href="https://indecdecors.com/products" />
-
-          {/* Open Graph */}
-          <meta property="og:title" content="Products | Indec Interiors" />
+      {/*open Graph*/}
+        <meta property="og:title" content="Products | Indec Interiors" />
           <meta
             property="og:description"
-            content="Discover premium home décor products from Indec Interiors including blinds, curtains, wallpapers, flooring, and mosquito nets."
+            content="Get in touch with Indec Interiors for design consultations and custom interior design services."
           />
           <meta property="og:type" content="website" />
-          <meta property="og:url" content="https://www.indecdecors.com/products" />
-          <meta property="og:image" content="https://www.indecdecors.com/image/products-door.jpg" />
-
-              </Helmet>
+        </Helmet>
       )}
 
-      {/* Header and Breadcrumbs */}
       {isStandalonePage && <Header />}
       {isStandalonePage && <Breadcrumbs />}
 
@@ -68,8 +126,11 @@ const Products = () => {
       <section className="products-section-wrapper">
         <div className="products-title-section">
           <h2 className="products-main-heading">Our Products</h2>
+
           <p className="products-description">
-            We bring you a comprehensive range of high-quality solutions to enhance your living spaces.
+            We bring you a comprehensive range of high-quality solutions to enhance your living
+            spaces. Whether you're upgrading windows with curtains, installing blinds, or keeping
+            mosquitoes out, we have the perfect products for your home.
           </p>
         </div>
 
@@ -79,23 +140,26 @@ const Products = () => {
               {products.map((p, i) => (
                 <div className="products-card" key={i}>
                   <img className="products-card-image" src={p.img} alt={p.title} />
+
                   <div className="products-card-info">
                     <h4 className="products-card-title">{p.title}</h4>
-                    <a href={p.link} className="products-card-link">
-                      <i className="bi bi-link-45deg" />
-                    </a>
+
+                    {/* The FIXED LINK */}
+                    <Link to={p.link} className="products-card-more">
+                      More Info
+                    </Link>
                   </div>
                 </div>
               ))}
             </div>
           </div>
+
           <div className="swipe-hint">
             <i className="bi bi-arrow-left-right"></i> Swipe to Explore
           </div>
         </div>
       </section>
 
-      {/* Footer */}
       {isStandalonePage && <Footer />}
     </>
   );

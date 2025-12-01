@@ -99,6 +99,7 @@
   background: none;
   border: none;
   cursor: pointer;
+  outline: none !important;
 }
 
 .navbar a:hover,
@@ -121,6 +122,39 @@
 .navbar .active::after {
   width: 100%;
 }
+
+/* Products button wrapper */
+.products-button-wrapper {
+ display: flex;
+  align-items: center;
+  gap: 3px !important;     /* reduce spacing */
+  white-space: nowrap;
+}
+
+/* Dropdown toggle button */
+.dropdown-toggle-btn {
+  background: none;
+  border: none;
+  color: inherit;
+  font-family: inherit;
+  font-size: inherit;
+  cursor: pointer;
+  padding: 0;
+  margin: 0;
+  transition: color 0.3s ease;
+  outline: none !important;
+}
+
+/* Dropdown chevron */
+.dropdown-chevron {
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  padding: 0px;
+  transition: color 0.3s ease;
+  outline: none !important;
+}
+
 .navbar .dropdown ul {
     display: block;
     position: absolute;
@@ -131,12 +165,17 @@
     z-index: 99;
     opacity: 0;
     border: #ff7b00a7 1px solid;
-    
-    border-radius: 10px ;
+    border-radius: 10px;
     visibility: hidden;
     background: #fff;
-  
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
     transition: 0.3s ease;
+}
+
+.navbar .dropdown:hover ul {
+    opacity: 1;
+    top: 100%;
+    visibility: visible;
 }
 
 .navbar .dropdown ul li {
@@ -146,22 +185,33 @@
 .navbar .dropdown ul a {
     padding: 10px 20px;
     font-size: 15px;
+    color: #333 !important;
+    text-decoration: none;
+    display: block;
+    transition: all 0.3s ease;
+    outline: none !important;
+    background: none !important;
 }
 
-.navbar .dropdown ul a i {
-    font-size: 15px;
+/* Remove all blue colors and focus states */
+.navbar .dropdown ul a:focus,
+.navbar .dropdown ul a:active {
+    outline: none !important;
+    background-color: #f8f9fa !important;
+    color: #333 !important;
+    box-shadow: none !important;
 }
 
 .navbar .dropdown ul a:hover,
 .navbar .dropdown ul .active:hover,
 .navbar .dropdown ul li:hover>a {
-     color: #ff7a00;
+    color: #ff7a00 !important;
+    background-color: #f8f9fa !important;
+    padding-left: 25px;
 }
 
-.navbar .dropdown:hover>ul {
-    opacity: 1;
-    top: 100%;
-    visibility: visible;
+.navbar .dropdown ul a i {
+    font-size: 15px;
 }
 
 .navbar .dropdown .dropdown ul {
@@ -190,11 +240,24 @@
 /**
  * Mobile Navigation 
  */
+.mobile-nav-toggle {
+    color: #000000;
+    font-size: 38px;
+    cursor: pointer;
+    display: none;
+    line-height: 0;
+    transition: 0.5s;
+}
+
+.mobile-nav-toggle.bi-x {
+    color: #000000;
+    font-size: 40px;
+    transition: 0.5s ease;
+}
 
 @media (max-width: 991px) {
     .mobile-nav-toggle {
         display: block !important;
-       
     }
 
     .navbar ul {
@@ -211,22 +274,6 @@
     }
 }
 
-.mobile-nav-toggle {
-    color: #000000;
-    font-size: 38px;
-    cursor: pointer;
-    display: none;
-    line-height: 0;
-    transition: 0.5s;
-}
-
-.mobile-nav-toggle.bi-x {
-    color: #000000;
-    font-size: 40px;
-     transition: 0.5s ease;
-     
-}
-
 .navbar-mobile {
     position: fixed;
     overflow: hidden;
@@ -234,14 +281,11 @@
     right: 0;
     left: 130px;
     bottom: 0;
-
-    /* Enhanced light background */
-    background: rgba(255, 255, 255, 0.95); /* soft white with transparency */
-    backdrop-filter: blur(2px); /* subtle glassy effect */
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1); /* soft shadow */
-
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(2px);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
     transition: transform 0.5s ease, opacity 0.5s ease, background 0.5s ease;
-     z-index: 999;
+    z-index: 999;
 }
 
 .navbar-mobile .mobile-nav-toggle {
@@ -258,22 +302,28 @@
     bottom: 15px;
     left: 15px;
     padding: 20px 0;
-    background-color: #000000;
+    background-color: #ffffff;
+    border-radius: 10px;
     overflow-y: auto;
     transition: max-height 0.6s ease, opacity 0.6s ease, padding 0.4s ease, margin 0.4s ease;
+     
 }
 
 .navbar-mobile a,
 .navbar-mobile a:focus {
     padding: 10px 20px;
     font-size: 15px;
-    color: #0c2e8a;
+    color: #333 !important;
+    text-decoration: none;
+    outline: none !important;
 }
 
 .navbar-mobile a:hover,
 .navbar-mobile .active,
 .navbar-mobile li:hover>a {
-    color: #50d8af;
+    color: #ff7a00 !important;
+    background-color: transparent !important;
+    
 }
 
 .navbar-mobile .getstarted,
@@ -285,20 +335,27 @@
     position: static;
     display: none;
     margin: 10px auto;
+    
     padding: 10px 0;
     z-index: 99;
     opacity: 1;
     visibility: visible;
+    background: transparent !important;
+      border: 2px solid orange;
+    box-shadow: none !important;
     transition: max-height 0.6s ease, opacity 0.6s ease, padding 0.4s ease, margin 0.4s ease;
-
-   }
+}
 
 .navbar-mobile .dropdown ul li {
-    min-width: 300px;
+    min-width: 200px;
+    
 }
 
 .navbar-mobile .dropdown ul a {
     padding: 10px 20px;
+    color: #333 !important;
+    background: transparent !important;
+ 
 }
 
 .navbar-mobile .dropdown ul a i {
@@ -308,9 +365,80 @@
 .navbar-mobile .dropdown ul a:hover,
 .navbar-mobile .dropdown ul .active:hover,
 .navbar-mobile .dropdown ul li:hover>a {
-    color: #50d8af;
+    color: #ff7a00 !important;
+    background-color: transparent !important;
 }
 
 .navbar-mobile .dropdown>.dropdown-active {
     display: block;
+}
+
+/* Remove all default focus outlines and blue colors */
+button:focus,
+button:active,
+a:focus,
+a:active,
+.nav-link:focus,
+.nav-link:active,
+.dropdown-toggle-btn:focus,
+.dropdown-toggle-btn:active {
+    outline: none !important;
+    box-shadow: none !important;
+    background-color: transparent !important;
+    color: inherit !important;
+}
+
+/* Specific styles for dropdown items to prevent any blue color */
+.dropdown-menu li a:focus,
+.dropdown-menu li a:active,
+.dropdown-menu li a:hover {
+    background-color: #f8f9fa !important;
+    color: #333 !important;
+    text-decoration: none !important;
+    outline: none !important;
+}
+
+/* Desktop hover effects */
+@media (min-width: 769px) {
+    .dropdown-toggle-btn:hover,
+    .dropdown-chevron:hover {
+        color: #ff7a00;
+    }
+}
+
+/* Mobile specific adjustments */
+@media (max-width: 768px) {
+    .navbar-mobile .products-button-wrapper {
+         gap: 2px !important;
+       
+    }
+    
+    .navbar-mobile .dropdown-toggle-btn {
+        text-align: left;
+    }
+    
+    .navbar-mobile .dropdown-menu {
+        position: static;
+        box-shadow: none;
+        background: transparent;
+        border: none;
+        opacity: 1;
+        visibility: visible;
+        transform: none;
+        padding-left: 20px;
+    }
+    
+    .navbar-mobile .dropdown-item {
+        padding: 8px 0;
+        color: inherit;
+    }
+    
+    .navbar-mobile .dropdown-item:hover,
+    .navbar-mobile .dropdown-item:focus,
+    .navbar-mobile .dropdown-item:active {
+        background: transparent;
+        padding-left: 0;
+        color: inherit;
+        outline: none !important;
+    }
 }

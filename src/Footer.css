@@ -7,15 +7,14 @@
 #footer {
   font-family: 'Poppins', sans-serif;
   background: linear-gradient(135deg, #fdfcfb, #f7f7f7);
-  color: #ffffff;
-  position: relative;
-  overflow: hidden;
+  color: #000;
   border-top: 1px solid #e5e5e5;
+  position: relative;
 }
 
 .footer-bg {
-  position: relative;
   padding: 50px 0 30px;
+  position: relative;
   z-index: 1;
 }
 
@@ -30,7 +29,7 @@
 }
 
 /* =========================
-   LOGO SECTION
+   LOGO
 ========================= */
 .footer-logo-section {
   text-align: center;
@@ -44,35 +43,40 @@
 }
 
 .logo-main {
-  font-size: 36px;
+  font-size: 39px;
   font-weight: 700;
-  color: #000000;
+  color: #000;
   letter-spacing: 1px;
 }
 
 .logo-decor {
-  font-size: 15px;
-  font-weight: 500;
-  letter-spacing: 3px;
-   color: rgb(255, 98, 0);
+  font-size: 14px;
+  font-weight: 400;
+  letter-spacing: 7px;
+  color: rgb(255, 98, 0);
+  position: relative;
+  top: 14px;
+  right: 120px;
 }
 
 .footer-tagline {
   font-size: 15px;
-
-  color: #000000;
+  color: #000;
+  position: relative;
+  top: 8px;
+  right: 55px;
 }
 
 /* =========================
-   LINKS
+   LINK SECTION
 ========================= */
 .footer-links h3,
 .footer-contact h3,
 .footer-social h3 {
-  color: #000000;
+  color: #000;
+  font-size: 15px;
   font-weight: 600;
   margin-bottom: 15px;
-  font-size: 15px;
 }
 
 .footer-links ul {
@@ -87,13 +91,13 @@
 
 .footer-links a {
   text-decoration: none;
-  color: #000000;
-  transition: color 0.3s ease;
+  color: #000;
   font-size: 15px;
+  transition: color 0.3s ease;
 }
 
 .footer-links a:hover {
-   color: rgb(255, 98, 0);
+  color: rgb(255, 98, 0);
 }
 
 /* =========================
@@ -101,7 +105,7 @@
 ========================= */
 .footer-contact p {
   margin: 6px 0;
-  color: #000000;
+  color: #000;
   font-size: 15px;
 }
 
@@ -115,17 +119,17 @@
 }
 
 .footer-social a {
+  width: 42px;
+  height: 42px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 42px;
-  height: 42px;
   border-radius: 50%;
-  color: #000000;
+  color: #000;
   background: #f2f2f2;
+  border: 1px solid #ddd;
   font-size: 15px;
   transition: all 0.4s ease;
-  border: 1px solid #ddd;
 }
 
 .footer-social a:hover {
@@ -134,19 +138,12 @@
   box-shadow: 0 4px 12px rgba(0,0,0,0.1);
 }
 
-/* Original brand hover colors */
-.footer-social a.twitter:hover {
-  background: #1da1f2;
-}
-.footer-social a.facebook:hover {
-  background: #1877f2;
-}
+.footer-social a.twitter:hover { background: #1da1f2; }
+.footer-social a.facebook:hover { background: #1877f2; }
 .footer-social a.instagram:hover {
   background: linear-gradient(45deg, #fd1d1d, #fcb045, #833ab4);
 }
-.footer-social a.linkedin:hover {
-  background: #0077b5;
-}
+.footer-social a.linkedin:hover { background: #0077b5; }
 
 /* =========================
    COPYRIGHT
@@ -155,26 +152,26 @@
   text-align: center;
   padding-top: 25px;
   font-size: 15px;
-  color: #000000;
+  color: #000;
   border-top: 1px solid #eaeaea;
 }
 
 /* =========================
-   BACK TO TOP BUTTON
+   BACK TO TOP
 ========================= */
 .back-to-top {
   position: fixed;
   bottom: 30px;
   right: 30px;
- background: rgb(0, 0, 0);
-  color: #ffffff;
-  border: none;
-  border-radius: 50%;
   width: 42px;
   height: 42px;
-  font-size: 1.5rem;
+  border-radius: 50%;
+  background: #000;
+  color: #fff;
+  border: none;
   cursor: pointer;
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+  font-size: 1.5rem;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.2);
   transition: all 0.3s ease;
   z-index: 999;
 }
@@ -187,25 +184,37 @@
 /* =========================
    RESPONSIVE
 ========================= */
-
-
-@media (max-width: 576px) {
+@media (max-width: 768px) {
   .footer-content {
-    grid-template-columns: 1fr ;
-    text-align: left;
-    height: 60vh;
-font-size: 1rem;
+        grid-template-columns: 1fr;
+    text-align: center;   /* <-- Center everything */
+    gap: 25px;
+    padding: 0 20px;
+  }
 
+  .footer-logo-section {
+    height: auto;
+    text-align: center; 
   }
 
   .footer-social .social-icons {
-    justify-content: flex-start;
+    justify-content: center;
   }
-.footer-logo-section{
-height: 80px;
-
-}
-
+.logo-main{
+    font-size: 36px;
+    position: relative;
+    left:55px;
+  
+}  .logo-decor {
+    font-size: 11px;
+    right: 56px;
+    top: 11px;
+  }
+  .footer-tagline {
+    font-size: 13px;
+    right: 0px;
+    top: 5px;
+  }
   .back-to-top {
     bottom: 20px;
     right: 20px;

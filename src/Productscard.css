@@ -6,11 +6,7 @@
 ========================= */
 .products-section-wrapper {
   padding: 40px 20px;
-  min-height: 65vh;
   background: #fff;
-  overflow: visible; /* FIX: prevent clipping overlays */
-  position: relative;
-  z-index: 1; /* creates a clean stacking context */
   font-family: "Poppins", sans-serif;
 }
 
@@ -20,12 +16,11 @@
 }
 
 .products-main-heading {
-  font-size: 38px;
+  font-size: 36px;
   font-weight: 600;
   color: #000247;
-  display: inline-block;
-  position: relative;
   padding-bottom: 12px;
+  position: relative;
 }
 
 .products-main-heading::after {
@@ -37,13 +32,15 @@
   bottom: 0;
   left: 50%;
   transform: translateX(-50%);
-  border-radius: 2px;
 }
 
 .products-description {
-  font-size: 17px;
-  color: #000000;
-  margin-top: 10px;
+  color: #333;
+  font-size: 16px;
+  line-height: 1.7;
+  max-width: 1400px;
+  text-align: center;
+  margin: 12px auto;
 }
 
 /* =========================
@@ -52,8 +49,6 @@
 .products-carousel-container {
   position: relative;
   margin-top: 20px;
-  overflow: visible; /* FIX: prevent clipping hover overlays */
-  z-index: 1;
 }
 
 .products-carousel-container::before,
@@ -61,33 +56,27 @@
   content: "";
   position: absolute;
   top: 0;
-  width: 90px;
+  width: 70px;
   height: 100%;
-  z-index: 3;
+  z-index: 2;
   pointer-events: none;
 }
 
 .products-carousel-container::before {
   left: 0;
-  background: linear-gradient(to right, #ffffff 0%, transparent 100%);
+  background: linear-gradient(to right, #fff 0%, transparent 100%);
 }
 
 .products-carousel-container::after {
   right: 0;
-  background: linear-gradient(to left, #ffffff 0%, transparent 100%);
+  background: linear-gradient(to left, #fff 0%, transparent 100%);
 }
 
 .products-carousel-track {
   overflow-x: auto;
-  cursor: grab;
   scroll-behavior: smooth;
-  -webkit-overflow-scrolling: touch;
-  position: relative;
-  z-index: 1;
-}
-
-.products-carousel-track:active {
-  cursor: grabbing;
+  cursor: grab;
+  padding: 5px 0;
 }
 
 .products-carousel-track::-webkit-scrollbar {
@@ -97,34 +86,9 @@
 .products-carousel-track-inner {
   display: flex;
   gap: 30px;
-  min-width: max-content;
-  padding: 60px 0;
-  transition: transform 0.3s ease;
-  background: #f3f3f3;
-}
-
-/* =========================
-   SWIPE HINT
-========================= */
-.swipe-hint {
-  font-size: 1rem;
-  color: #777;
-  margin-top: 25px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  animation: fadeInOut 2.5s ease-in-out infinite;
-}
-
-.swipe-hint i {
-  font-size: 1.2rem;
-  color: #0077cc;
-}
-
-@keyframes fadeInOut {
-  0%, 100% { opacity: 0.3; }
-  50% { opacity: 1; }
+  padding: 45px 0;
+  background: #f4f4f4;
+  width: max-content;
 }
 
 /* =========================
@@ -133,107 +97,157 @@
 .products-card {
   position: relative;
   flex: 0 0 auto;
-  min-width: 240px;
-  background: #1a1a1a;
+  width: 300px;
+  height: 300px;
+  background: #111;
   border-radius: 12px;
   overflow: hidden;
-  transition: transform 0.5s ease, box-shadow 0.5s ease;
-  z-index: 1;
+  transition: transform 0.4s ease, box-shadow 0.35s ease;
+  will-change: transform;
 }
 
 .products-card:hover {
-  transform: translateY(-15px) scale(1.05);
-  box-shadow: 0 10px 20px rgba(255, 107, 0, 0.4);
+  transform: translateY(-10px) scale(1.05);
+  box-shadow: 0 12px 28px rgba(255, 106, 0, 0.65);
 }
 
-/* transparent overlay on hover */
 .products-card::before {
   content: "";
   position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background: rgba(0, 0, 0, 0.35);
+  inset: 0;
+  background: rgba(0, 0, 0, 0.18);
   opacity: 0;
   transition: opacity 0.3s ease;
-  z-index: 2; /* stays above image but below text/buttons */
 }
 
-.products-card:hover::before {
-  opacity: 1;
-}
+
 
 .products-card-image {
   width: 100%;
-  height: 250px;
+  height: 245px;
   object-fit: cover;
-  transition: transform 0.5s ease;
-  display: block;
-  z-index: 1;
+  object-position: center;
+  transition: transform 0.45s ease;
+  filter: brightness(0.9);
 }
 
 .products-card:hover .products-card-image {
-  transform: scale(1.08);
+  transform: scale(1.07);
+  filter: brightness(1);
 }
 
+/* =========================
+   CARD INFO
+========================= */
 .products-card-info {
-  padding: 15px 20px;
+  padding: 14px 20px;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  position: relative;
-  z-index: 3; /* above overlay */
-  transition: background-color 0.3s ease;
+  background: rgba(0, 0, 0, 0.35);
+  transition: smooth background 0.35s ease;
 }
 
-.products-card-info:hover {
+.products-card:hover .products-card-info {
   background: linear-gradient(135deg, #ff6b00, #ffb347);
+   transform: scale(1);
 }
 
 .products-card-title {
   color: #fff;
   font-weight: 600;
-  font-size: 16px;
-  margin: 0;
-  transition: color 0.3s ease;
+  font-size: 14px;
 }
 
-.products-card-link {
+.products-card-more {
   color: #fff;
-  font-size: 18px;
-  transition: transform 0.3s ease, color 0.3s ease;
+  font-size: 13px;
+  font-weight: 500;
+  padding: 6px 12px;
+  background: rgba(255, 255, 255, 0.25);
+  border-radius: 20px;
+  text-decoration: none;
+  transition: transform 0.3s ease, background 0.3s ease;
 }
 
-.products-card-link:hover {
-  color: #000;
-  transform: scale(1.3);
+.products-card:hover .products-card-more {
+  background: #222;
+  transform: scale(1.1) smooth;
 }
 
 /* =========================
-   RESPONSIVE
+   SWIPE HINT
 ========================= */
-@media (max-width: 1024px) {
-  .products-card {
-    min-width: 200px;
-  }
+.swipe-hint {
+  font-size: 0.95rem;
+  color: #777;
+  margin-top: 18px;
+  text-align: center;
+  display: flex;
+  justify-content: center;
+  gap: 8px;
 }
 
+
+/* =========================
+   RESPONSIVE — MOBILE
+========================= */
 @media (max-width: 768px) {
+
   .products-section-wrapper {
-    padding: 20px 10px;
+    padding: 24px 12px;
   }
+
+  .products-carousel-container::before,
+  .products-carousel-container::after {
+    display: none;
+  }
+
   .products-main-heading {
-    font-size: 24px;
+    font-size: 26px;
+    text-align: center;
   }
+
   .products-description {
-    font-size: 15px;
+  
+    font-size: 14px;
+    text-align: center;
+    margin: 0 auto;
   }
+
+  .products-carousel-track-inner {
+    gap: 16px;
+    padding: 25px 0;
+  }
+
   .products-card {
-    min-width: 160px;
+       width: 200px;
+    height: 210px;        /* more height so content fits */
+  
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+
   }
+
   .products-card-image {
-    height: 180px;
+    height: 160px;        /* reduce image height */
+    object-fit: cover;
+    border-radius: 8px;
+  }
+
+  .products-card-title {
+    font-size: 10px;
+    width: 100px;
+    
+
+  }
+
+  .products-card-more {
+font-size: 10px;
+   width: 80px;
+   height: 25px;
+   
+
   }
 }
-

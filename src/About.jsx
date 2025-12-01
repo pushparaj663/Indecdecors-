@@ -37,7 +37,7 @@ const About = () => {
         </div>
 
             {/* SEO Helmet */}
-
+   {isStandalonePage && (
                 <Helmet>
                     <title>About Us | Indec Interiors</title>
                     <meta
@@ -61,7 +61,7 @@ const About = () => {
                     <meta property="og:image" content="https://indecdecors.com/image/whoweare.jpg" />
 
         
-                </Helmet>
+                </Helmet>)}
           
 
             {/* About Section */}

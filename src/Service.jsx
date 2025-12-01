@@ -73,7 +73,7 @@ const Service = () => {
                   </div>
                   <h3 className="service-title">Residential Interior Decorations</h3>
                   <p className="service-text">
-                    Elevate your home with our residential decoration services. From single rooms to entire houses, we add warmth, creativity, and elegance to every space.
+                    Elevate your home with our residential interior decoration services. Whether you're looking to revamp a single room or transform your entire living space, our decorators bring creativity and expertise to every corner of your home. We specialize in creating cohesive designs and decorations that harmonize with your lifestyle and preferences.
                   </p>
                 </div>
               </div>
@@ -85,8 +85,7 @@ const Service = () => {
                   </div>
                   <h3 className="service-title">Commercial Interior Decorations</h3>
                   <p className="service-text">
-                    Impress your clients and inspire your team. Our designs combine professionalism and creativity to reflect your brand’s identity.
-                  </p>
+                  Make a lasting impression with our commercial interior decoration solutions. Our team understands the importance of creating spaces that reflect your brand identity and enhance the overall experience for employees, clients, and visitors. From offices to retail spaces, we tailor our designs to meet your business objectives.                  </p>
                 </div>
               </div>
 
@@ -97,8 +96,7 @@ const Service = () => {
                   </div>
                   <h3 className="service-title">Space Planning</h3>
                   <p className="service-text">
-                    Optimize every inch of your space with thoughtful layout planning focused on flow, function, and beauty.
-                  </p>
+                 Efficient use of space is a cornerstone of good design. Our space planning services involve creating layouts that optimize flow, functionality, and aesthetics.                  </p>
                 </div>
               </div>
 
@@ -109,8 +107,7 @@ const Service = () => {
                   </div>
                   <h3 className="service-title">Styling</h3>
                   <p className="service-text">
-                    Transform your dream space into reality with our expert styling that adds balance, character, and beauty.
-                  </p>
+                  Whether you're looking to create a cozy haven at home or foster a productive and inspiring environment in the office, our experienced stylists are here to transform your space into a reflection of your unique style and personality.                  </p>
                 </div>
               </div>
 

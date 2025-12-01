@@ -3,78 +3,89 @@
 ================================= */
 .indec-breadcrumb-wrapper {
   width: 100%;
- position: relative;
-padding-left: 40px;
-padding-top: 40px;
+  margin: 30px 0;
   font-family: "Poppins", sans-serif;
+  padding-left: 100px; /* Replaces left positioning */
 }
 
 /* ===============================
-   Breadcrumb Links
+   Breadcrumb
 ================================= */
 .indec-breadcrumb {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 15px;
- 
-  line-height: 1;
+  gap: 10px;
+  font-size: 16px;
+  line-height: 1.6;
 }
 
+/* Breadcrumb links */
 .indec-breadcrumb-link,
 .indec-breadcrumb-last {
   position: relative;
   text-decoration: none;
-  color: #000000;
+  color: #222;
   font-weight: 400;
-  font-size: 17px;
+  letter-spacing: 0.3px;
   transition: color 0.3s ease, transform 0.2s ease;
-}
-
-/* Arrow for links */
-.indec-breadcrumb-link::after {
-  content: ">";
-position: relative;
-top: 2px;
-  margin-left: 5px;
-  color: #000000;
-  font-weight: 600;
-  transition: color 0.3s ease;
-}
-
-/* Hover effect */
-.indec-breadcrumb-link:hover {
-  color: #ff6b00;
-}
-.indec-breadcrumb-link:hover::after {
-  color: #ff6b00;
-}
-
-/* Active trail (all previous steps + current) */
-.indec-breadcrumb-link.active,
-.indec-breadcrumb-link.active ~ .indec-breadcrumb-link {
-  color: #ff6b00;
-}
-.indec-breadcrumb-link.active::after,
-.indec-breadcrumb-link.active ~ .indec-breadcrumb-link::after {
-  color: #ff6b00;
-}
-
-/* Current page */
-.indec-breadcrumb-last.active {
-  color: #ff6b00; /* text orange */
-}
-.indec-breadcrumb-last.active::after {
-  content: none; /* no arrow for current page */
-}
-
-/* Optional fade-in animation */
-.indec-breadcrumb-link,
-.indec-breadcrumb-last {
+  padding-bottom: 2px;
   opacity: 0;
   animation: fadeIn 0.4s ease forwards;
 }
 
+/* Underline animation */
+.indec-breadcrumb-link::before,
+.indec-breadcrumb-last::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  width: 0%;
+  height: 2px;
+  background: #ff6b00;
+  border-radius: 2px;
+  transform: translateY(-6px);
+  opacity: 0;
+  transition: width 0.35s ease, opacity 0.35s ease, transform 0.35s ease;
+}
+
+.indec-breadcrumb-link:hover::before {
+  width: 80%;
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.indec-breadcrumb-last.active::before {
+  width: 100%;
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Arrow */
+.indec-breadcrumb-link::after {
+  content: "›";
+  margin-left: 10px;
+  color: #888;
+  font-weight: 600;
+  transition: color 0.3s ease;
+}
+
+.indec-breadcrumb-link:hover,
+.indec-breadcrumb-link:hover::after {
+  color: #ff6b00;
+}
+
+/* Active last */
+.indec-breadcrumb-last.active {
+  color: #ff6b00;
+}
+
+.indec-breadcrumb-last.active::after {
+  content: none;
+}
+
+/* Fade animation order */
 .indec-breadcrumb-link:nth-child(1) { animation-delay: 0s; }
 .indec-breadcrumb-link:nth-child(2) { animation-delay: 0.05s; }
 .indec-breadcrumb-link:nth-child(3) { animation-delay: 0.1s; }
@@ -89,27 +100,30 @@ top: 2px;
    Responsive
 ================================= */
 @media (max-width: 768px) {
+  .indec-breadcrumb-wrapper {
+    padding-left: 20px;
+  }
+
   .indec-breadcrumb {
-    flex-wrap: wrap;
-    gap: 1px;
-
-
-
-position: relative;
-left: -10px;
-   
+    gap: 6px;
+    font-size: 13.5px;
   }
 
   .indec-breadcrumb-link,
   .indec-breadcrumb-last {
-    padding: 3px 5px;
-    font-size: 15px;
-font-weight: 500px;
-
-    
+    padding: 0 5px;
+    letter-spacing: 0.2px;
   }
 
   .indec-breadcrumb-link::after {
-    margin-left: 1px;
+    margin-left: 6px;
+  }
+
+  /* smaller underline on mobile */
+  .indec-breadcrumb-link::before,
+  .indec-breadcrumb-last::before {
+    height: 1.4px;
+    bottom: -1px;
+    transform: translateY(-4px);
   }
 }

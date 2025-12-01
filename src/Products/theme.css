@@ -22,16 +22,26 @@
 
 .theme-section-title h2 {
   font-size: 36px;
-  font-weight: 700;
-  color: #1a1a1a;
+  font-weight: 600;
+  color: #000247;
   margin-bottom: 15px;
+}
+.theme-section-title h2::after {
+  content: "";
+  display: block;
+  width: 80px;
+  height: 3px;
+  background: #ff7a00;
+  margin: 9px auto 0; /* centers horizontally */
+  position: relative;
 }
 
 .theme-section-title p {
   font-size: 16px;
   color: #000000;
-  max-width: 750px;
+  max-width: 1400px;
   margin: 0 auto;
+  text-align: left;
 }
 
 /* =========================
@@ -47,9 +57,9 @@
 }
 
 .theme-tab-link {
-  font-weight: 500;
+  font-weight: 600;
   font-size: 20px;
-  color: #333;
+  color: #000247;
   cursor: pointer;
   padding: 12px 20px;
   border-radius: 6px 6px 0 0;
@@ -74,19 +84,18 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  margin-bottom: 50px;
+  margin-bottom: 40px;
 }
 
-.theme-col {
-  padding: 15px;
-}
+
 
 .theme-image-wrapper {
   text-align: center;
 }
 
 .theme-image {
-  max-width: 100%;
+  width: 400px;
+  height: 300px;
   border-radius: 12px;
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
   transition: transform 0.3s ease;
@@ -102,7 +111,7 @@
 .theme-features {
   list-style: none;
   padding: 0;
-  margin-top: 20px;
+  
 }
 
 .theme-features li {
@@ -131,6 +140,7 @@
 .theme-feature-box {
   background: #eeeeee;
   padding: 25px 20px;
+ height: 150px;
   border-radius: 12px;
   text-align: center;
   transition: transform 0.3s ease, box-shadow 0.3s ease;
@@ -157,14 +167,6 @@
   line-height: 1.6;
 }
 
-/* =========================
-   RESPONSIVE DESIGN
-========================= */
-@media (max-width: 992px) {
-  .theme-col {
-    text-align: center;
-  }
-}
 
 @media (max-width: 768px) {
   .theme-section-title h2 {
@@ -174,17 +176,21 @@
     font-size: 14px;
     padding: 10px 15px;
   }
+  .theme-image{
+    width: 350px;
+    height: 200px;
+  }
+  .theme-feature-box {
+  background: #eeeeee;
+  padding: 15px 25px;
+ height: auto;
+  border-radius: 12px;
+  text-align: center;
+  font-size: 5px;
+  width: 350px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
-@media (max-width: 576px) {
-  .theme-feature-section .theme-feature-box {
-    margin-bottom: 15px;
-  }
-  .theme-tabs {
-    flex-direction: column;
-    align-items: center;
-  }
-  .theme-tab-link {
-    margin: 0 0 10px 0;
-  }
 }
+
+

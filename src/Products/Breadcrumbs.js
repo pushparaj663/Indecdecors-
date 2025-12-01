@@ -26,12 +26,9 @@ const Breadcrumbs = () => {
           {displayName}
         </span>
       ) : (
-        <>
-          <span className="indec-breadcrumb-separator"> &gt; </span>
-          <Link key={routeTo} to={routeTo} className="indec-breadcrumb-link">
-            {displayName}
-          </Link>
-        </>
+        <Link key={routeTo} to={routeTo} className="indec-breadcrumb-link">
+          {displayName}
+        </Link>
       )
     );
   });
