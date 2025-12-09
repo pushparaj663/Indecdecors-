@@ -156,29 +156,43 @@
   border-top: 1px solid #eaeaea;
 }
 
-/* =========================
-   BACK TO TOP
-========================= */
 .back-to-top {
   position: fixed;
-  bottom: 30px;
-  right: 30px;
-  width: 42px;
-  height: 42px;
-  border-radius: 50%;
-  background: #000;
-  color: #fff;
+  bottom: 30px;         /* lifted from 30 to avoid overlap */
+  right: 25px;
+
+  background: transparent;   /* no background, icon only */
+  color: #000;               /* icon color */
   border: none;
+  outline: none;
   cursor: pointer;
-  font-size: 1.5rem;
-  box-shadow: 0 4px 10px rgba(0,0,0,0.2);
-  transition: all 0.3s ease;
-  z-index: 999;
+
+  width: 45px;
+  height: 45px;
+  font-size: 2.6rem;         /* clean circle arrow size */
+  
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  opacity: 0;                /* hidden by default */
+  pointer-events: none;
+
+  transition: opacity 0.3s ease;
+
+  z-index: 99999;            /* stays above everything */
 }
 
-.back-to-top:hover {
-  background: #ffb61a;
-  transform: translateY(-4px);
+/* Show button */
+.back-to-top.visible {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* Prevent disappearing when user clicks */
+.back-to-top:active {
+  opacity: 1 !important;
+  color: #000 !important;    /* keeps icon visible */
 }
 
 /* =========================
@@ -217,9 +231,9 @@
   }
   .back-to-top {
     bottom: 20px;
-    right: 20px;
-    width: 38px;
-    height: 38px;
-    font-size: 1.2rem;
+    right: 16px;
+    width: 50px;
+    height: 50px;
+    font-size: 2rem;
   }
 }

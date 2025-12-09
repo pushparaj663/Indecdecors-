@@ -177,7 +177,7 @@
     padding: 10px 15px;
   }
   .theme-image{
-    width: 350px;
+    width: 320px;
     height: 200px;
   }
   .theme-feature-box {
@@ -187,7 +187,7 @@
   border-radius: 12px;
   text-align: center;
   font-size: 5px;
-  width: 350px;
+  width: 320px;
   transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
